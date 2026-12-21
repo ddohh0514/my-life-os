@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>MY LIFE OS</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d2e;--panel2:#1a2940;--text:#edf3fb;--muted:#9aabc1;--line:#26364d;--blue:#72a7ff;--green:#6bd6ad;--orange:#ffc477;--red:#ff8585}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101c30,#080e18 65%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;min-height:100vh}
+.app{max-width:760px;margin:auto;padding:env(safe-area-inset-top) 16px calc(88px + env(safe-area-inset-bottom))}
+header{padding:24px 2px 18px;display:flex;justify-content:space-between;align-items:center}
+.kicker{font-size:11px;letter-spacing:2px;color:var(--blue);font-weight:800}.brand{font-size:25px;font-weight:850;letter-spacing:-1px;margin-top:4px}.date{color:var(--muted);font-size:12px;margin-top:5px}
+.avatar{width:42px;height:42px;border-radius:15px;background:linear-gradient(135deg,#345c9d,#26344d);display:grid;place-items:center;font-size:20px}
+.hero{background:linear-gradient(135deg,#213d65,#172941);border:1px solid #34547b;border-radius:23px;padding:19px;margin-bottom:14px;box-shadow:0 15px 35px #0003}
+.hero-top{display:flex;justify-content:space-between;align-items:center}.eyebrow{font-size:11px;color:#c2d7f6}.hero h1{font-size:21px;line-height:1.35;margin:12px 0 5px}.hero p{font-size:13px;color:#c4d4e9;margin:0}.hero-time{font-size:25px;font-weight:850;white-space:nowrap}
+.pills{display:flex;gap:7px;margin-top:15px;flex-wrap:wrap}.pill{font-size:11px;padding:7px 10px;border-radius:99px;background:#ffffff16;color:#e6f0ff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:13px 0}
+.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:15px}.stat .label{font-size:12px;color:var(--muted)}.stat .value{font-size:23px;font-weight:800;margin-top:7px}.stat .sub{font-size:11px;color:var(--muted);margin-top:4px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:23px 2px 10px}.section-head h2{font-size:16px;margin:0}.small{font-size:11px;color:var(--muted)}
+.item{display:flex;gap:11px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0;padding-bottom:0}.dot{width:9px;height:9px;border-radius:50%;background:var(--blue);flex:none}.item-main{flex:1;min-width:0}.item-title{font-size:13px;font-weight:700}.item-meta{font-size:11px;color:var(--muted);margin-top:4px}.tag{font-size:10px;color:var(--green);background:#6bd6ad18;padding:5px 8px;border-radius:99px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 12px;border-radius:12px;font-weight:700;font-size:12px;cursor:pointer}.btn.primary{background:#3975ce;border-color:#3975ce;color:white}.btn.danger{color:var(--red)}
+nav{position:fixed;bottom:0;left:0;right:0;padding:9px 8px calc(9px + env(safe-area-inset-bottom));background:#0c1422ee;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5}
+.nav-inner{width:min(760px,100%);display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.nav-btn{border:0;background:none;color:var(--muted);font-size:10px;padding:7px 2px;border-radius:12px;cursor:pointer}.nav-btn b{display:block;font-size:19px;margin-bottom:3px}.nav-btn.active{background:#213958;color:#dceaff}
+.view{display:none}.view.active{display:block}
+input,select,textarea{width:100%;background:#0c1625;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px;font:inherit;font-size:13px;margin-top:6px}
+label{display:block;font-size:12px;color:var(--muted);margin:12px 0 0}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-actions{display:flex;gap:8px;margin-top:15px}
+.checkrow{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}.checkrow input{width:18px;height:18px;margin:0;accent-color:#69cba7}
+.progress{height:7px;background:#26364d;border-radius:99px;overflow:hidden;margin-top:9px}.progress span{display:block;height:100%;background:linear-gradient(90deg,#5c9cff,#6bd6ad);width:0}
+.empty{color:var(--muted);font-size:12px;padding:17px 0;text-align:center}
+.toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:#eaf2ff;color:#15243a;padding:10px 15px;border-radius:99px;font-size:12px;font-weight:700;display:none;z-index:10;white-space:nowrap}
+@media(min-width:600px){.app{padding-left:24px;padding-right:24px}.hero{padding:24px}.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="kicker">PERSONAL DASHBOARD</div><div class="brand">MY LIFE OS</div><div class="date" id="todayLabel"></div></div><div class="avatar">✦</div></header>
+
+<section class="view active" id="home">
+ <div class="hero">
+  <div class="hero-top"><span class="eyebrow">NEXT SCHEDULE · 다음 일정</span><span class="hero-time" id="nextTime">16:30</span></div>
+  <h1 id="nextTitle">가온 예식장 아르바이트 면접</h1><p id="nextDate">12월 23일 수요일</p>
+  <div class="pills"><span class="pill">📍 장소 확인하기</span><span class="pill">면접 준비</span></div>
+ </div>
+ <div class="grid">
+  <div class="stat"><div class="label">오늘 할 일</div><div class="value" id="taskCount">0개</div><div class="sub">완료 기준</div></div>
+  <div class="stat"><div class="label">이번 달 수입</div><div class="value" id="incomeTotal">₩0</div><div class="sub">직접 기록한 금액</div></div>
+  <div class="stat"><div class="label">루틴 달성</div><div class="value" id="routineRate">0%</div><div class="sub">오늘 체크 기준</div></div>
+  <div class="stat"><div class="label">등록 일정</div><div class="value" id="eventCount">1개</div><div class="sub">전체 일정</div></div>
+ </div>
+ <div class="section-head"><h2>다가오는 일정</h2><button class="btn" onclick="showView('calendar')">전체 보기</button></div>
+ <div class="panel" id="homeEvents"></div>
+ <div class="section-head"><h2>오늘의 루틴</h2><span class="small">부담 없이 체크하기</span></div>
+ <div class="panel" id="homeRoutines"></div>
+ <div class="section-head"><h2>빠른 추가</h2></div>
+ <div class="actions"><button class="btn primary" onclick="showView('calendar')">＋ 일정 추가</button><button class="btn" onclick="showView('tasks')">＋ 할 일 추가</button><button class="btn" onclick="showView('money')">＋ 수입 기록</button></div>
+</section>
+
+<section class="view" id="calendar">
+ <div class="section-head"><h2>일정 관리</h2><span class="small">날짜가 정해진 약속·면접·근무</span></div>
+ <div class="panel">
+  <div class="formgrid"><div><label>일정 이름<input id="eventName" placeholder="예: 가온 예식장 면접"></label></div><div><label>날짜<input id="eventDate" type="date"></label></div><div><label>시간<input id="eventTime" type="time"></label></div><div><label>장소<input id="eventPlace" placeholder="장소"></label></div></div>
+  <label>메모<input id="eventMemo" placeholder="준비물, 연락처 등"></label>
+  <div class="form-actions"><button class="btn primary" onclick="addEvent()">일정 저장</button></div>
+ </div>
+ <div class="section-head"><h2>전체 일정</h2></div><div class="panel" id="eventList"></div>
+</section>
+
+<section class="view" id="tasks">
+ <div class="section-head"><h2>할 일 관리</h2><span class="small">작은 일부터 하나씩</span></div>
+ <div class="panel"><label>할 일<input id="taskName" placeholder="예: 면접 복장 준비"></label><div class="formgrid"><div><label>마감일<input id="taskDate" type="date"></label></div><div><label>분류<select id="taskCategory"><option>개인</option><option>알바</option><option>대학</option><option>자기계발</option></select></label></div></div><div class="form-actions"><button class="btn primary" onclick="addTask()">할 일 추가</button></div></div>
+ <div class="section-head"><h2>할 일 목록</h2></div><div class="panel" id="taskList"></div>
+</section>
+
+<section class="view" id="routine">
+ <div class="section-head"><h2>생활 루틴</h2><span class="small">완벽하게 말고 꾸준하게</span></div>
+ <div class="panel"><div class="small" id="routineDate"></div><div class="progress"><span id="routineProgress"></span></div><div id="routineList"></div>
+  <div class="form-actions"><input id="routineName" placeholder="새 루틴 추가" style="margin:0"><button class="btn primary" onclick="addRoutine()">추가</button></div>
+ </div>
+ <p class="small" style="line-height:1.7;margin:12px 3px">루틴은 하루 단위로 체크돼. 수면·식사·운동·휴식처럼 생활을 안정시키는 항목부터 시작해 봐.</p>
+</section>
+
+<section class="view" id="money">
+ <div class="section-head"><h2>수입·저축 기록</h2><span class="small">직접 입력한 내역</span></div>
+ <div class="grid"><div class="stat"><div class="label">총 수입</div><div class="value" id="moneySum">₩0</div></div><div class="stat"><div class="label">기록 건수</div><div class="value" id="moneyCount">0건</div></div></div>
+ <div class="panel"><div class="formgrid"><div><label>구분<select id="moneyType"><option value="income">수입</option><option value="expense">지출</option><option value="saving">저축</option></select></label></div><div><label>금액<input id="moneyAmount" type="number" min="0" placeholder="800000"></label></div></div><label>내용<input id="moneyMemo" placeholder="예: 예식장 급여"></label><label>날짜<input id="moneyDate" type="date"></label><div class="form-actions"><button class="btn primary" onclick="addMoney()">내역 저장</button></div></div>
+ <div class="section-head"><h2>거래 내역</h2></div><div class="panel" id="moneyList"></div>
+</section>
+
+<section class="view" id="goals">
+ <div class="section-head"><h2>목표 관리</h2><span class="small">대학 생활과 장기 계획</span></div>
+ <div class="panel"><label>목표 이름<input id="goalName" placeholder="예: 첫 번째 웹 프로젝트 완성"></label><label>목표 설명<input id="goalDesc" placeholder="언제까지, 무엇을 할지"></label><div class="form-actions"><button class="btn primary" onclick="addGoal()">목표 추가</button></div></div>
+ <div class="section-head"><h2>내 목표</h2></div><div class="panel" id="goalList"></div>
+</section>
+</div>
+<nav><div class="nav-inner">
+ <button class="nav-btn active" data-view="home" onclick="showView('home')"><b>⌂</b>홈</button>
+ <button class="nav-btn" data-view="calendar" onclick="showView('calendar')"><b>▦</b>일정</button>
+ <button class="nav-btn" data-view="tasks" onclick="showView('tasks')"><b>☷</b>할 일</button>
+ <button class="nav-btn" data-view="routine" onclick="showView('routine')"><b>↻</b>루틴</button>
+ <button class="nav-btn" data-view="money" onclick="showView('money')"><b>₩</b>자산</button>
+</div></nav>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='my-life-os-v1';
+const today=()=>new Date().toISOString().slice(0,10);
+const seed={
+ events:[{id:1,name:'가온 예식장 아르바이트 면접',date:'2026-12-23',time:'16:30',place:'',memo:'면접 장소와 준비물 확인'}],
+ tasks:[{id:1,name:'면접 장소 확인하기',date:'2026-12-23',category:'알바',done:false},{id:2,name:'면접 복장 준비하기',date:'2026-12-23',category:'알바',done:false}],
+ routines:[{id:1,name:'기상 후 물 마시기',done:false},{id:2,name:'바깥 공기 쐬기',done:false},{id:3,name:'가볍게 몸 움직이기',done:false}],
+ money:[],goals:[]
+};
+let data;try{data=JSON.parse(localStorage.getItem(KEY))||seed}catch(e){data=seed}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render();toast('저장했어')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmt(n){return '₩'+Number(n||0).toLocaleString('ko-KR')}
+function toast(t){let el=document.getElementById('toast');el.textContent=t;el.style.display='block';clearTimeout(window._toast);window._toast=setTimeout(()=>el.style.display='none',1700)}
+function showView(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===v));document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active',x.dataset.view===v));window.scrollTo(0,0);render()}
+function addEvent(){let name=eventName.value.trim();if(!name||!eventDate.value){toast('일정 이름과 날짜를 입력해줘');return}data.events.push({id:Date.now(),name,date:eventDate.value,time:eventTime.value,place:eventPlace.value,memo:eventMemo.value});['eventName','eventDate','eventTime','eventPlace','eventMemo'].forEach(id=>document.getElementById(id).value='');save()}
+function del(type,id){if(!confirm('이 항목을 삭제할까?'))return;data[type]=data[type].filter(x=>x.id!==id);save()}
+function addTask(){let name=taskName.value.trim();if(!name){toast('할 일을 입력해줘');return}data.tasks.push({id:Date.now(),name,date:taskDate.value,category:taskCategory.value,done:false});taskName.value='';save()}
+function toggleTask(id){let x=data.tasks.find(x=>x.id===id);x.done=!x.done;save()}
+function addRoutine(){let n=routineName.value.trim();if(!n)return;data.routines.push({id:Date.now(),name:n,done:false});routineName.value='';save()}
+function toggleRoutine(id){let x=data.routines.find(x=>x.id===id);x.done=!x.done;save()}
+function addMoney(){let amount=Number(moneyAmount.value);if(!amount||amount<0){toast('금액을 확인해줘');return}data.money.push({id:Date.now(),type:moneyType.value,amount,memo:moneyMemo.value,date:moneyDate.value||today()});moneyAmount.value='';moneyMemo.value='';save()}
+function addGoal(){let n=goalName.value.trim();if(!n)return;data.goals.push({id:Date.now(),name:n,desc:goalDesc.value,done:false});goalName.value='';goalDesc.value='';save()}
+function toggleGoal(id){let x=data.goals.find(x=>x.id===id);x.done=!x.done;save()}
+function item(e,type){return `<div class="item"><span class="dot"></span><div class="item-main"><div class="item-title">${esc(e.name)}</div><div class="item-meta">${esc(e.date||'날짜 미정')} ${esc(e.time||'')} ${e.place?'· '+esc(e.place):''} ${e.memo?'· '+esc(e.memo):''}</div></div><button class="btn danger" onclick="del('${type}',${e.id})">삭제</button></div>`}
+function render(){
+ const d=new Date();todayLabel.textContent=d.toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric',weekday:'long'});
+ let upcoming=[...data.events].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+ let next=upcoming.find(e=>e.date>=today())||upcoming[0];
+ if(next){nextTitle.textContent=next.name;nextTime.textContent=next.time||'종일';nextDate.textContent=`${next.date} · ${next.place||'장소 미입력'}`}else{nextTitle.textContent='등록된 일정이 없어';nextTime.textContent='—';nextDate.textContent='새 일정을 추가해 봐'}
+ taskCount.textContent=data.tasks.filter(x=>!x.done).length+'개';
+ let inc=data.money.filter(x=>x.type==='income').reduce((a,b)=>a+b.amount,0);incomeTotal.textContent=fmt(inc);
+ moneySum.textContent=fmt(inc);moneyCount.textContent=data.money.length+'건';
+ routineRate.textContent=(data.routines.length?Math.round(data.routines.filter(x=>x.done).length/data.routines.length*100):0)+'%';
+ eventCount.textContent=data.events.length+'개';
+ homeEvents.innerHTML=upcoming.slice(0,4).map(e=>item(e,'events')).join('')||'<div class="empty">아직 일정이 없어</div>';
+ let rhtml=data.routines.slice(0,4).map(r=>`<label class="checkrow"><input type="checkbox" ${r.done?'checked':''} onchange="toggleRoutine(${r.id})"><span>${esc(r.name)}</span></label>`).join('');
+ homeRoutines.innerHTML=rhtml||'<div class="empty">루틴을 추가해 봐</div>';
+ eventList.innerHTML=upcoming.map(e=>item(e,'events')).join('')||'<div class="empty">등록된 일정이 없어</div>';
+ taskList.innerHTML=data.tasks.map(t=>`<div class="item"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})" style="width:18px"><div class="item-main"><div class="item-title" style="${t.done?'text-decoration:line-through;color:var(--muted)':''}">${esc(t.name)}</div><div class="item-meta">${esc(t.date||'날짜 미정')} · ${esc(t.category)}</div></div><button class="btn danger" onclick="del('tasks',${t.id})">삭제</button></div>`).join('')||'<div class="empty">할 일이 없어</div>';
+ routineList.innerHTML=data.routines.map(r=>`<div class="checkrow"><input type="checkbox" ${r.done?'checked':''} onchange="toggleRoutine(${r.id})"><span style="flex:1">${esc(r.name)}</span><button class="btn danger" onclick="del('routines',${r.id})">삭제</button></div>`).join('')||'<div class="empty">루틴을 추가해 봐</div>';
+ routineDate.textContent='오늘 체크: '+data.routines.filter(x=>x.done).length+' / '+data.routines.length;
+ routineProgress.style.width=(data.routines.length?data.routines.filter(x=>x.done).length/data.routines.length*100:0)+'%';
+ moneyList.innerHTML=[...data.money].sort((a,b)=>b.date.localeCompare(a.date)).map(m=>`<div class="item"><div class="item-main"><div class="item-title">${esc(m.memo||({income:'수입',expense:'지출',saving:'저축'}[m.type]))}</div><div class="item-meta">${esc(m.date)} · ${{income:'수입',expense:'지출',saving:'저축'}[m.type]}</div></div><b style="font-size:13px;color:${m.type==='expense'?'var(--red)':m.type==='saving'?'var(--blue)':'var(--green)'}">${m.type==='expense'?'-': '+'}${fmt(m.amount)}</b><button class="btn danger" onclick="del('money',${m.id})">삭제</button></div>`).join('')||'<div class="empty">아직 기록이 없어</div>';
+ goalList.innerHTML=data.goals.map(g=>`<div class="item"><input type="checkbox" ${g.done?'checked':''} onchange="toggleGoal(${g.id})" style="width:18px"><div class="item-main"><div class="item-title">${esc(g.name)}</div><div class="item-meta">${esc(g.desc)}</div></div><button class="btn danger" onclick="del('goals',${g.id})">삭제</button></div>`).join('')||'<div class="empty">목표를 추가해 봐</div>';
+}
+render();
+</script>
+</body></html>

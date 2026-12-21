@@ -1,0 +1,9 @@
+{
+  "name": "MY LIFE OS",
+  "short_name": "MY LIFE OS",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#101827",
+  "description": "개인 일정, 할 일, 루틴, 자산, 목표 관리"
+}
