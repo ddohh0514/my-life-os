@@ -1,9 +1,9 @@
 {
-  "name": "MY LIFE OS",
-  "short_name": "MY LIFE OS",
-  "start_url": "./index.html",
+  "name": "차곡",
+  "short_name": "차곡",
+  "start_url": "./",
   "display": "standalone",
-  "background_color": "#0b1220",
-  "theme_color": "#101827",
-  "description": "개인 일정, 할 일, 루틴, 자산, 목표 관리"
+  "background_color": "#f5f6f2",
+  "theme_color": "#f5f6f2",
+  "lang": "ko-KR"
 }
